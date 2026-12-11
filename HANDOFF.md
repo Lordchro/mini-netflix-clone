@@ -66,6 +66,14 @@ mini-netflix-clone/
 - **normalizeItem()** : inclut désormais `rating` (`vote_average`) et `releaseDate` (`release_date` / `first_air_date`).
 - **Vérification** : `node --check` OK sur `app.js`, `api.js`, `config.js` ; aucune référence résiduelle à l'ancienne modale.
 
+## 🗂️ Journal des modifications (11/12/2026 — ajout au portfolio)
+
+- **Portfolio** (`C:\Users\chron\lordchro.github.io\index.html`, dépôt GitHub `Lordchro/lordchro.github.io`) : nouvelle section « 💼 Projets » (`#projets`) ajoutée entre « Projet phare » et « Compétences ».
+- Carte **Mini-Netflix Clone** créée dans une grille responsive `.projects-grid` (`auto-fit, minmax(280px, 1fr)` → 1 colonne sur mobile), en réutilisant les classes existantes du portfolio (`.card`, `.badge-row`, `.badge`, `.btn btn-primary` / `.btn btn-secondary`).
+- Badges : HTML5, CSS3, JavaScript (ES6+), API TMDB.
+- Boutons : « Démo en ligne → » (https://lordchro.github.io/mini-netflix-clone/) et « Code source » (https://github.com/Lordchro/mini-netflix-clone), tous deux avec `target="_blank" rel="noopener noreferrer"`.
+- Vérification : équilibre des balises OK (section 4/4, div 13/13), aucun lien `_blank` sans `noopener noreferrer`. Modification locale non commitée — push à faire quand voulu.
+
 ## 🧪 Comment tester localement
 
 ```bash
