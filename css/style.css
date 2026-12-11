@@ -1,0 +1,489 @@
+/* ============================================
+   Mini Netflix — Feuille de style principale
+   Thème sombre inspiré de Netflix
+   ============================================ */
+
+/* ---------- Variables & reset ---------- */
+:root {
+  --color-bg: #141414;
+  --color-bg-elevated: #1f1f1f;
+  --color-red: #e50914;
+  --color-red-hover: #f6121d;
+  --color-text: #ffffff;
+  --color-text-muted: #b3b3b3;
+  --header-height: 68px;
+  --card-width: 220px;
+  --transition-fast: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* ---------- Header fixe ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
+  transition: background-color var(--transition-fast);
+}
+
+.header--scrolled {
+  background-color: var(--color-bg);
+}
+
+.header__logo {
+  color: var(--color-red);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header__search-input {
+  width: 220px;
+  padding: 8px 12px;
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--transition-fast), width var(--transition-fast);
+}
+
+.header__search-input:focus {
+  border-color: var(--color-text);
+}
+
+.header__search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.header__mylist {
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.header__mylist:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-text);
+}
+
+/* ---------- Bannière Héro ---------- */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  transition: opacity 0.6s ease;
+}
+
+/* Dégradé fondu vers le bas + vers la gauche */
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--color-bg) 0%, transparent 60%),
+    linear-gradient(to right, rgba(20, 20, 20, 0.85) 0%, transparent 70%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 0 4% 8%;
+  max-width: 650px;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+  margin-bottom: 16px;
+}
+
+.hero__overview {
+  color: var(--color-text);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+  margin-bottom: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn__icon {
+  font-size: 0.9em;
+}
+
+.btn--play {
+  background-color: #ffffff;
+  color: #141414;
+}
+
+.btn--play:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn--mylist {
+  background-color: rgba(109, 109, 110, 0.4);
+  color: #ffffff;
+}
+
+.btn--mylist:hover {
+  background-color: rgba(109, 109, 110, 0.6);
+}
+
+/* ---------- Rangées horizontales (carrousels) ---------- */
+.rows {
+  position: relative;
+  z-index: 2;
+  margin-top: -80px;
+  padding-bottom: 40px;
+}
+
+.row {
+  margin-bottom: 40px;
+}
+
+.row__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 4% 12px;
+}
+
+.row__scroller {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 4% 30px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none; /* Firefox */
+}
+
+.row__scroller::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}
+
+/* ---------- Cartes (affiches) ---------- */
+.card {
+  position: relative;
+  flex: 0 0 var(--card-width);
+  width: var(--card-width);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--color-bg-elevated);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.card__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* Effet zoom au survol */
+.card:hover {
+  transform: scale(1.08);
+  z-index: 5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.card__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 10px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.card:hover .card__title {
+  opacity: 1;
+}
+
+/* ---------- Grille de résultats de recherche ---------- */
+.search-results {
+  padding: calc(var(--header-height) + 20px) 4% 40px;
+}
+
+.search-results__title {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+/* ---------- Messages d'état ---------- */
+.status-message {
+  padding: 120px 4% 60px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+/* ---------- Modale de détails ---------- */
+.details-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Le modificateur display:flex ci-dessus annule l'attribut HTML `hidden` :
+   on le neutralise explicitement pour que la modale soit masquée par défaut. */
+.details-modal[hidden] {
+  display: none;
+}
+
+.details-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.details-modal__content {
+  position: relative;
+  z-index: 1;
+  width: min(90vw, 880px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--color-bg-elevated);
+  border-radius: 6px;
+}
+
+.details-modal__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.details-modal__media iframe,
+.details-modal__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.details-modal__body {
+  padding: 20px 24px 28px;
+}
+
+.details-modal__title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.details-modal__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.details-modal__rating {
+  color: #46d369; /* Vert type note TMDB */
+  font-weight: 700;
+}
+
+.details-modal__overview {
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.details-modal__body .btn--mylist {
+  font-size: 0.95rem;
+}
+
+.details-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(20, 20, 20, 0.8);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.details-modal__close:hover {
+  background-color: var(--color-red);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 30px 4%;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  :root {
+    --card-width: 140px;
+    --header-height: 60px;
+  }
+
+  .header__logo {
+    font-size: 1.1rem;
+  }
+
+  .header__search-input {
+    width: 130px;
+  }
+
+  .header__search-input:focus {
+    width: 160px;
+  }
+
+  .hero {
+    min-height: 65vh;
+  }
+
+  .hero__overview {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 3;
+  }
+
+  .rows {
+    margin-top: -40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0 3%;
+  }
+
+  .header__mylist {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .header__search-input {
+    width: 100px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}

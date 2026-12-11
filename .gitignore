@@ -1,0 +1,19 @@
+# Dépendances et outils locaux (projet vanilla, mais au cas où)
+node_modules/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs / IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Environnement local éventuel (clés API privées)
+.env
+js/config.local.js
